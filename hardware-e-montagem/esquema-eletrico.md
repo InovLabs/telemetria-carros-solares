@@ -6,8 +6,7 @@ description: Esquema detalhado de montagem na breadboard, fontes de alimentaçã
 
 Esta página explica como interligar todos os componentes na breadboard de forma segura, com especial atenção à convenção de pinos, à polaridade dos componentes e à proteção elétrica contra retorno de corrente.
 
-![Diagrama de montagem dos componentes na breadboard](../.gitbook/assets/TELEMETRIA_CIRCUITO.png)
-
+![Diagrama de montagem dos componentes na breadboard](../assets/TELEMETRIA_CIRCUITO.png)
 
 ---
 
@@ -150,12 +149,12 @@ Seleciona abaixo a versão da placa XIAO que a tua equipa está a utilizar para 
 
 ## 3. Convenção de Cores para os Fios Jumper
 
-Para evitar confusões visuais na montagem, padroniza as cores dos fios na bancada da equipa:
+Para facilitar a montagem e corresponder exatamente ao esquema visual da breadboard, utiliza as seguintes cores de cabos jumper:
 
 * ⬛ **Fio Preto:** Linha de Massa comum (GND).
 * 🟥 **Fio Vermelho:** Linha de Alimentação positiva (5V / VSYS).
-* 🟨 **Fio Amarelo:** Envio de dados do Pico para o rádio XIAO (TX ➜ RX).
-* 🟩 **Fio Verde:** Retorno de dados do rádio XIAO para o Pico (RX ⮌ TX).
+* 🟩 **Fio Verde:** Envio de dados do Pico para o rádio XIAO (Pico TX ➜ XIAO RX).
+* 🟦 **Fio Azul:** Retorno de dados do rádio XIAO para o Pico (Pico RX ⮌ XIAO TX).
 
 ---
 
@@ -168,8 +167,8 @@ Todos os pinos identificados como **GND** no Raspberry Pi Pico (Pin 3, 8, 13, 18
 | Fio Recomendado | No RASPBERRY PI PICO<br>*(Microcontrolador Principal)* | No SEEED STUDIO XIAO<br>*(Texto impresso na placa)* | O que faz este fio? (Função Elétrica) |
 | :---: | :--- | :--- | :--- |
 | ⬛ **Preto** | **Pin 18 (GND)** *(ou Pin 38)* | **Pino GND** | Cria a referência de 0V (massa comum) entre as duas placas. |
-| 🟨 **Amarelo** | **Pin 11** *(Pino de função GP8 / UART1 TX)* | **Pino D7** | **Envio:** O Pico envia os dados formatados para o rádio LoRa. |
-| 🟩 **Verde** | **Pin 12** *(Pino de função GP9 / UART1 RX)* | **Pino D6** | **Receção:** O Pico escuta respostas ou comandos do rádio. |
+| 🟩 **Verde** | **Pin 11** *(Pino de função GP8 / UART1 TX)* | **Pino D7** | **Envio:** O Pico envia os dados formatados para o rádio LoRa. |
+| 🟦 **Azul** | **Pin 12** *(Pino de função GP9 / UART1 RX)* | **Pino D6** | **Receção:** O Pico escuta respostas ou comandos do rádio. |
 | 🟥 **Vermelho** | **Pin 39 (VSYS)**<br>*(Ligado após o cátodo do díodo)* | **Pino 5V** *(ou VBUS)* | Distribui a energia estável de 5.0V a ambos os módulos. |
 
 {% hint style="info" %}
