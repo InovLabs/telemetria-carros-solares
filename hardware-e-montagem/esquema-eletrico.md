@@ -186,7 +186,7 @@ Seleciona abaixo a versão da placa XIAO que a tua equipa está a utilizar para 
 
 {% tabs %}
 {% tab title="XIAO ESP32-S3 (Pinout)" %}
-![Pinout Oficial Seeed Studio XIAO ESP32-S3]([https://files.seeedstudio.com/wiki/SeeedStudio-XIAO-ESP32S3/img/XIAO_ESP32-S3_Sense_front_pinout.png](https://media-cdn.seeedstudio.com/media/wysiwyg/image_18.png))
+![Pinout Oficial Seeed Studio XIAO ESP32-S3]([https://media-cdn.seeedstudio.com/media/wysiwyg/image_18.png])
 
 * **Etiqueta D7 (RX de série):** Corresponde ao **GPIO 44** no software Meshtastic.
 * **Etiqueta D6 (TX de série):** Corresponde ao **GPIO 43** no software Meshtastic.
