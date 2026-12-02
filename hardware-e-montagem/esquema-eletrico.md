@@ -6,6 +6,66 @@ description: Esquema detalhado de montagem na breadboard, fontes de alimentaçã
 
 Esta página explica como interligar todos os componentes na breadboard de forma segura, com especial atenção à convenção de pinos, à polaridade dos componentes e à proteção elétrica contra retorno de corrente.
 
+![Diagrama de montagem dos componentes na breadboard](../.gitbook/assets/TELEMETRIA_CIRCUITO.png)
+
+
+---
+
+## 1. Circuito de Alimentação (LM2596 & Díodo de Proteção)
+
+O circuito é habitualmente alimentado a partir da bateria principal do carro solar (normalmente entre 12V e 24V DC).
+
+```
+[Bateria do Carro (12V - 24V)]
+               │
+               ▼
+   [Conversor LM2596 Step-Down]
+               │
+               ├─► Regulado rigorosamente para 5.0V DC
+               │
+               ├──► Barramento Positivo da Breadboard (5V)
+               │      ├─► Pino 5V do Seeed XIAO
+               │      └─► [Ânodo] Díodo Schottky [Cátodo com risca] ──► Pin 39 (VSYS) do Pico
+               │
+               └──► Barramento Negativo da Breadboard (GND comum)
+```
+
+### Passo Prévio Obrigatório: Afinar o Regulador
+{% hint style="danger" %}
+**Risco de queima por sobretensão:**  
+O conversor LM2596 standard suporta até 30V–35V na entrada. **Antes de ligares qualquer componente à breadboard**, liga o LM2596 à bateria do carro e, com as pontas de um multímetro na saída, roda o parafuso do potenciómetro até obteres rigorosamente **5.0V DC**.
+{% endhint %}
+
+### Como e Porquê Ligar o Díodo de Proteção:
+* O díodo (idealmente um **Schottky 1N5817** ou um comum 1N4001) cria uma barreira unidirecional entre a fonte do carro e o microcontrolador.
+* **Polaridade do Díodo:**
+  * **Ânodo (lado preto sem risca):** Liga à linha de 5.0V da breadboard.
+  * **Cátodo (lado com a risca prateada/branca):** Liga ao **Pin 39 (VSYS)** do Raspberry Pi Pico.
+* **Porquê esta proteção?**  
+  Se precisares de ligar o cabo USB do computador ao Pico na grelha de partida (para ajustar código no Thonny) com o carro ligado, o díodo impede que a corrente do computador e a do regulador LM2596 colidam, evitando queimar as portas USB ou o microcontrolador.
+
+---
+
+## Formas Alternativas de Alimentação
+
+Se o regulamento da competição não permitir efetuar ligações à bateria principal de tração, ou se pretenderes testar a telemetria na bancada da sala de aula sem o carro solar, podes recorrer a uma destas opções:
+
+{% tabs %}
+{% tab title="Opção 1: Power Bank via USB-C do XIAO (Recomendada para Bancada)" %}
+
+Esta é a solução mais prática para testes e bancada, pois **não exige cortar nem descarnar cabos USB**:
+
+1. Liga um cabo USB-C normal de telemóvel da *Power Bank* diretamente à porta USB-C do **Seeed Studio XIAO**.
+2. O XIAO alimenta-se a si próprio e coloca 5.0V no seu pino **`5V`**.
+3. Do pino **`5V`** do XIAO, a corrente segue pela breadboard através do díodo de proteção até ao **Pin 39 (VSYS)** do Raspberry Pi Pico.
+---
+description: Esquema detalhado de montagem na breadboard, fontes de alimentação alternativas e diagramas oficiais de pinout do Raspberry Pi Pico e Seeed XIAO.
+---
+
+# Esquema Elétrico e Ligações
+
+Esta página explica como interligar todos os componentes na breadboard de forma segura, com especial atenção à convenção de pinos, à polaridade dos componentes e à proteção elétrica contra retorno de corrente.
+
 ![Diagrama de montagem dos componentes na breadboard](../assets/TELEMETRIA_CIRCUITO.png)
 
 ---
